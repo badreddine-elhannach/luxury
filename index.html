@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AURELIA VAULT — Haute Horlogerie, Rings &amp; Fine Earrings</title>
+    <meta
+      name="description"
+      content="Executive luxury storefront showcasing Swiss-inspired mechanical watches, bespoke signet and diamond rings, and precious metal earrings with 3D showcase, multi-language support, and MAD pricing."
+    />
+    <meta property="og:title" content="AURELIA VAULT — Haute Horlogerie, Rings & Fine Earrings" />
+    <meta
+      property="og:description"
+      content="Explore 18k Gold Chronographs, 950 Platinum Dress Timepieces, Onyx Signet Rings, Emerald Diamond Bands, and Fine Earrings in MAD."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#09090b" />
+
+    <!-- Typography: Cormorant Garamond (Luxury Display), Plus Jakarta Sans (Body), JetBrains Mono (Prices & Specs) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#products">Skip to collection</a>
+
+    <!-- ===================================================================
+         0. BESPOKE CREST INTRO PRELOADER (Champagne Gold Reveal)
+         =================================================================== -->
+    <div class="claw-preloader" id="claw-preloader" aria-hidden="true">
+      <div class="preloader-energy-wave"></div>
+      <div class="preloader-center">
+        <svg class="preloader-claw-svg" width="112" height="112" viewBox="0 0 112 112" fill="none">
+          <path
+            class="claw-slash claw-slash-1"
+            d="M56 10 L76 32 L56 54 L36 32 Z"
+          />
+          <path
+            class="claw-slash claw-slash-2"
+            d="M16 56 L42 36 L42 76 Z"
+          />
+          <path
+            class="claw-slash claw-slash-3"
+            d="M96 56 L70 36 L70 76 Z M56 60 L76 82 L56 102 L36 82 Z"
+          />
+        </svg>
+        <div class="preloader-brand">AURELIA VAULT</div>
+        <div class="preloader-bar"><span class="preloader-bar-fill"></span></div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         1. TOP NAVIGATION BAR
+         =================================================================== -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand-wordmark" aria-label="Aurelia Vault Home">
+          <svg
+            class="brand-mark-svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M12 2L17.5 8.5L12 15L6.5 8.5L12 2Z" stroke="currentColor" stroke-width="1.8" />
+            <path d="M5 17.5H19M7.5 21H16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span>AURELIA VAULT</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary Navigation">
+          <a href="#home" class="nav-link" data-i18n="navHome">Home</a>
+          <a href="#products" class="nav-link" data-i18n="navProducts">Collection</a>
+          <a href="#about" class="nav-link" data-i18n="navAbout">Maison</a>
+          <button
+            type="button"
+            class="nav-link nav-link-btn"
+            id="adminNavBtn"
+            aria-controls="admin-modal"
+            data-i18n="navAdmin"
+          >
+            Admin
+          </button>
+        </nav>
+
+        <div class="header-actions">
+          <div class="auth-nav-group" id="authNavGuest">
+            <button type="button" class="header-auth-btn" id="loginNavBtn" data-i18n="navLogin">
+              Login
+            </button>
+            <button
+              type="button"
+              class="header-auth-btn header-auth-btn--accent"
+              id="registerNavBtn"
+              data-i18n="navRegister"
+            >
+              Register
+            </button>
+          </div>
+
+          <div class="auth-user-group" id="authNavUser" hidden>
+            <span class="auth-user-name" id="authUserName">Account</span>
+            <button type="button" class="header-auth-btn" id="logoutNavBtn" data-i18n="navLogout">
+              Logout
+            </button>
+          </div>
+
+          <div class="lang-switcher">
+            <label for="langSelect" class="sr-only">Language</label>
+            <select id="langSelect" class="lang-select" aria-label="Language">
+              <option value="en">EN · English</option>
+              <option value="fr">FR · Français</option>
+              <option value="ar">AR · العربية</option>
+              <option value="ary">MA · Darija</option>
+              <option value="es">ES · Español</option>
+              <option value="de">DE · Deutsch</option>
+              <option value="it">IT · Italiano</option>
+              <option value="pt">PT · Português</option>
+            </select>
+          </div>
+
+          <button
+            type="button"
+            class="cart-trigger-btn"
+            id="cartBtn"
+            aria-label="Open vault bag"
+            aria-controls="cartSidebar"
+            aria-expanded="false"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span data-i18n="navCart">Cart</span>
+            <span class="cart-count-badge" id="cartCount">0</span>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav-panel"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+        <a href="#home" class="mobile-nav-link" data-i18n="navHome">Home</a>
+        <a href="#products" class="mobile-nav-link" data-i18n="navProducts">Collection</a>
+        <a href="#about" class="mobile-nav-link" data-i18n="navAbout">Maison</a>
+        <button
+          type="button"
+          class="mobile-nav-link mobile-nav-action"
+          id="mobileAdminBtn"
+          data-i18n="navAdminPanel"
+        >
+          Admin Panel
+        </button>
+        <div class="mobile-auth-row" id="mobileAuthGuest">
+          <button type="button" class="btn btn-ghost btn-sm" id="mobileLoginBtn" data-i18n="navLogin">
+            Login
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary btn-sm"
+            id="mobileRegisterBtn"
+            data-i18n="navRegister"
+          >
+            Register
+          </button>
+        </div>
+        <div class="mobile-auth-row" id="mobileAuthUser" hidden>
+          <span class="auth-user-name" id="mobileAuthUserName">Account</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="mobileLogoutBtn" data-i18n="navLogout">
+            Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ===================================================================
+           2. CINEMATIC HERO + SCROLL STORYTELLING SHOWCASE
+           =================================================================== -->
+      <section class="hero-story-section" id="home">
+        <div class="hero-sticky-viewport" id="hero-sticky-viewport">
+          <!-- Dynamic Executive Atmosphere: Warm Metallic Gradients, Beams, Smoke, Dust Particles -->
+          <div class="hero-atmosphere" aria-hidden="true">
+            <div class="hero-gradient-shift"></div>
+            <div class="hero-light-beam beam-left"></div>
+            <div class="hero-light-beam beam-center"></div>
+            <div class="hero-light-beam beam-right"></div>
+            <div class="hero-smoke-layer">
+              <div class="smoke-plume smoke-plume-1"></div>
+              <div class="smoke-plume smoke-plume-2"></div>
+              <div class="smoke-plume smoke-plume-3"></div>
+            </div>
+            <canvas id="hero-particles" class="hero-particles"></canvas>
+          </div>
+
+          <div class="container hero-stage-grid">
+            <!-- Top Intro Copy -->
+            <div class="hero-intro-header" id="hero-intro-header">
+              <p class="hero-kicker" data-i18n="heroKicker">
+                PRIVATE VAULT · HAUTE HORLOGERIE &amp; FINE JEWELRY
+              </p>
+              <h1 class="hero-title">
+                <span data-i18n="heroTitleLead">Timeless</span>
+                <span class="neon-glow-text" data-i18n="heroTitleAccent">Prestige</span>
+              </h1>
+              <p class="hero-subtitle" data-i18n="heroSubtitle">
+                Bespoke mechanical timepieces, executive signet rings, and fine diamond earrings
+                crafted in 18k gold and 950 platinum.
+              </p>
+            </div>
+
+            <!-- Centered 3D Showcase Frame (Scrolls Center -> Left + 360° RotateY + Scale) -->
+            <div class="hero-can-corridor" id="hero-can-corridor">
+              <div class="can-energy-waves" aria-hidden="true">
+                <span class="energy-wave wave-1"></span>
+                <span class="energy-wave wave-2"></span>
+                <span class="energy-wave wave-3"></span>
+              </div>
+              <div class="hero-aura-disc" aria-hidden="true"></div>
+
+              <div class="hero-can-3d-rig" id="hero-can-3d-rig">
+                <div class="hero-can-card" id="hero-can-card">
+                  <img
+                    id="hero-can-image"
+                    src="assets/images/watch-chronograph-gold.jpg"
+                    alt="Aurelia Royal Chronograph 41mm 18k Rose Gold"
+                    class="hero-can-img"
+                    referrerpolicy="no-referrer"
+                  />
+                </div>
+              </div>
+              <div class="can-floor-shadow" aria-hidden="true"></div>
+            </div>
+
+            <!-- Right Showcase Panel (Reveals as Piece Docks Left) -->
+            <div class="showcase-panel" id="showcase-panel">
+              <p class="showcase-meta" id="showcase-meta">Watches · 18k Rose Gold · 41mm Calibre</p>
+              <h2 class="showcase-title" id="showcase-title">Aurelia Royal Chronograph</h2>
+              <p class="showcase-desc" id="showcase-desc">
+                Openworked mechanical chronograph housed in hand-brushed 18k rose gold with an
+                alligator leather strap for executive boardrooms.
+              </p>
+              <p class="showcase-notes" id="showcase-notes">
+                18k Rose Gold 750 · Skeleton Calibre · Alligator Strap
+              </p>
+
+              <div class="showcase-price-row">
+                <span class="showcase-price mono-num" id="showcase-price">65,000.00 MAD</span>
+                <span class="showcase-stock" data-i18n="showcaseStock">
+                  Private Vault · Insured Delivery
+                </span>
+              </div>
+
+              <div class="showcase-actions">
+                <button
+                  type="button"
+                  class="btn btn-primary btn-glow"
+                  id="showcase-add-btn"
+                  data-i18n="addToCart"
+                >
+                  Add to Cart
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-ghost"
+                  id="hero-inspect-btn"
+                  data-i18n="inspectDetails"
+                >
+                  Inspect Details
+                </button>
+              </div>
+            </div>
+
+            <!-- Bottom Controls: Piece Switcher & Metrics -->
+            <div class="hero-bottom-dock">
+              <div class="hero-flavor-switcher" role="group" aria-label="Switch featured piece">
+                <button type="button" class="flavor-switch-btn is-active" data-hero-id="1">
+                  Royal Chronograph
+                </button>
+                <button type="button" class="flavor-switch-btn" data-hero-id="2">
+                  Platinum Dress
+                </button>
+                <button type="button" class="flavor-switch-btn" data-hero-id="3">
+                  Onyx Signet
+                </button>
+                <button type="button" class="flavor-switch-btn" data-hero-id="4">
+                  Emerald Band
+                </button>
+                <button type="button" class="flavor-switch-btn" data-hero-id="5">
+                  Diamond Studs
+                </button>
+                <button type="button" class="flavor-switch-btn" data-hero-id="6">
+                  Sapphire Hoops
+                </button>
+              </div>
+
+              <div class="hero-metrics-strip">
+                <a href="#products" class="hero-scroll-link" data-i18n="shopAllFlavors">
+                  Explore Full Vault &darr;
+                </a>
+                <span aria-hidden="true">·</span>
+                <span>
+                  <strong class="mono-num" data-counter="4850" data-suffix="+">0</strong>
+                  <span data-i18n="cansDelivered">Pieces Commissioned</span>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  <strong class="mono-num" data-counter="18" data-suffix="K / PT950">0</strong>
+                  <span data-i18n="caffeinePerCan">Hallmarked Purity</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           3. PRIVATE COLLECTION (Search, Category Filter, Sort, 3D Cards)
+           =================================================================== -->
+      <section class="products-section cinematic-section" id="products">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker" data-i18n="catalogKicker">PRIVATE COLLECTION · PRICES IN MAD</p>
+              <h2 class="section-title">
+                <span data-i18n="catalogTitleLead">Executive</span>
+                <span class="neon-glow-text" data-i18n="catalogTitleAccent">Signature</span>
+              </h2>
+            </div>
+            <p class="section-lead" data-i18n="catalogLead">
+              Hover any timepiece, ring, or earring pair to trigger its precious-metal luster and 3D
+              tilt, inspect full specifications, or reserve directly.
+            </p>
+          </div>
+
+          <div class="catalog-toolbar" aria-label="Collection filters">
+            <div class="search-box">
+              <svg
+                class="search-icon"
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search watches, rings, earrings..."
+                data-i18n-placeholder="searchPlaceholder"
+                aria-label="Search collection"
+              />
+            </div>
+
+            <div class="sort-control">
+              <label for="categoryFilter" class="sr-only">Filter by category</label>
+              <select id="categoryFilter" class="sort-select" aria-label="Filter by category">
+                <option value="all" data-i18n="catAll">All Pieces</option>
+                <option value="Watches" data-i18n="catWatches">Watches</option>
+                <option value="Rings" data-i18n="catRings">Rings</option>
+                <option value="Earrings" data-i18n="catEarrings">Earrings</option>
+              </select>
+            </div>
+
+            <div class="sort-control">
+              <label for="sortFilter" class="sr-only">Sort pieces</label>
+              <select id="sortFilter" class="sort-select" aria-label="Sort pieces">
+                <option value="featured" data-i18n="sortFeatured">Sort: Featured</option>
+                <option value="price-asc" data-i18n="sortPriceAsc">Price: Low to High</option>
+                <option value="price-desc" data-i18n="sortPriceDesc">Price: High to Low</option>
+                <option value="name-asc" data-i18n="sortNameAsc">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="catalog-status-bar">
+            <span id="catalogCount" class="catalog-count">Showing 21 of 21 creations</span>
+            <button
+              type="button"
+              id="resetFiltersBtn"
+              class="text-action-btn"
+              data-i18n="clearFilters"
+              hidden
+            >
+              Clear filters
+            </button>
+          </div>
+
+          <div class="products-container" id="productsContainer" aria-live="polite">
+            <!-- Products generated by script.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           4. ABOUT MAISON & CRAFTSMANSHIP BENCHMARK
+           =================================================================== -->
+      <section class="about-section cinematic-section" id="about">
+        <div class="container story-grid">
+          <div class="story-content">
+            <p class="section-kicker" data-i18n="aboutKicker">THE MAISON</p>
+            <h2 class="section-title">
+              <span data-i18n="aboutTitleLead">Crafted For</span>
+              <span class="neon-glow-text" data-i18n="aboutTitleAccent">Leaders</span>
+            </h2>
+            <p class="story-paragraph" data-i18n="aboutPara1">
+              Aurelia Vault curates mechanical chronographs, architectural 950 platinum dress
+              watches, 18k gold signet rings, and diamond earrings tailored for executives and
+              private collectors across Morocco with transparent MAD pricing.
+            </p>
+            <p class="story-paragraph" data-i18n="aboutPara2">
+              Inspect precious alloys and gemstone proportions in 3D, select private collector
+              editions, and reserve via armored Cash on Delivery or Private Bank Transfer.
+            </p>
+            <div class="story-note">
+              <strong data-i18n="aboutNoteStrong">Independent Atelier Showcase:</strong>
+              <span data-i18n="aboutNoteBody">
+                This digital salon saves orders, accounts, and catalog edits locally in your browser
+                for demonstration with no automated card charges.
+              </span>
+            </div>
+          </div>
+
+          <div class="specs-panel reveal-on-scroll">
+            <h3 class="specs-heading" data-i18n="specsHeading">Atelier Craftsmanship Standard</h3>
+            <div class="specs-list">
+              <div class="spec-row">
+                <div class="spec-meta">
+                  <span class="spec-name" data-i18n="specPurity">Precious Metal Hallmark</span>
+                  <span class="spec-value">18K 750 / PT950</span>
+                </div>
+                <div class="spec-track">
+                  <div class="spec-fill" style="--target-width: 95%"></div>
+                </div>
+              </div>
+
+              <div class="spec-row">
+                <div class="spec-meta">
+                  <span class="spec-name" data-i18n="specClarity">Diamond &amp; Stone Grade</span>
+                  <span class="spec-value">VVS1 / D-E</span>
+                </div>
+                <div class="spec-track">
+                  <div class="spec-fill" style="--target-width: 92%"></div>
+                </div>
+              </div>
+
+              <div class="spec-row">
+                <div class="spec-meta">
+                  <span class="spec-name" data-i18n="specReserve">Horology Power Reserve</span>
+                  <span class="spec-value">72 Hours</span>
+                </div>
+                <div class="spec-track">
+                  <div class="spec-fill" style="--target-width: 86%"></div>
+                </div>
+              </div>
+
+              <div class="spec-row">
+                <div class="spec-meta">
+                  <span class="spec-name" data-i18n="specFinishing">Hand-Beveled Finishing</span>
+                  <span class="spec-value">100% Atelier</span>
+                </div>
+                <div class="spec-track">
+                  <div class="spec-fill" style="--target-width: 100%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         5. FOOTER
+         =================================================================== -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a href="#home" class="brand-wordmark">AURELIA VAULT</a>
+        <p class="footer-copy" data-i18n="footerCopy">
+          &copy; 2026 Aurelia Vault — Private Horology &amp; Fine Jewelry Salon · Casablanca &amp; Geneva.
+        </p>
+      </div>
+    </footer>
+
+    <!-- ===================================================================
+         6. PIECE DETAILS MODAL (Gallery & Edition Selector)
+         =================================================================== -->
+    <div
+      class="modal-backdrop"
+      id="product-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-product-title"
+      hidden
+    >
+      <div class="modal-dialog">
+        <button
+          type="button"
+          class="modal-close-btn"
+          id="close-product-modal"
+          aria-label="Close piece details"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+
+        <div class="modal-body-grid">
+          <div class="modal-gallery">
+            <div class="modal-stage">
+              <img
+                id="modal-main-img"
+                src=""
+                alt=""
+                class="modal-main-img"
+                referrerpolicy="no-referrer"
+              />
+              <div class="modal-nutrition-view" id="modal-nutrition-view" hidden>
+                <h4 data-i18n="modalNutritionHeading">Atelier Specifications</h4>
+                <dl class="nutrition-table" id="modal-nutrition-list"></dl>
+              </div>
+            </div>
+
+            <div class="modal-thumbs" role="group" aria-label="Piece gallery views">
+              <button type="button" class="thumb-btn is-active" data-view="studio" data-i18n="viewStudio">
+                Studio View
+              </button>
+              <button type="button" class="thumb-btn" data-view="macro" data-i18n="viewMacro">
+                Macro Craft
+              </button>
+              <button type="button" class="thumb-btn" data-view="specs" data-i18n="viewSpecs">
+                Master Specs
+              </button>
+            </div>
+          </div>
+
+          <div class="modal-details">
+            <p class="modal-meta" id="modal-product-meta"></p>
+            <h2 class="modal-title" id="modal-product-title"></h2>
+            <p class="modal-description" id="modal-product-desc"></p>
+
+            <div class="modal-tasting-notes">
+              <span class="notes-label" data-i18n="flavorProfile">Materials &amp; Signature</span>
+              <p id="modal-product-notes"></p>
+            </div>
+
+            <div class="pack-selector">
+              <span class="notes-label" data-i18n="selectPackSize">Select Commission Edition</span>
+              <div class="pack-options" id="modal-pack-options">
+                <button type="button" class="pack-btn is-active" data-pack="1" data-i18n="packSingle">
+                  Single Piece
+                </button>
+                <button type="button" class="pack-btn" data-pack="2" data-i18n="pack2">
+                  Executive Duo (-5%)
+                </button>
+                <button type="button" class="pack-btn" data-pack="3" data-i18n="pack3">
+                  Collector Trio (-10%)
+                </button>
+              </div>
+            </div>
+
+            <div class="modal-purchase-bar">
+              <div>
+                <span class="modal-price-label" data-i18n="packPrice">Commission Price</span>
+                <strong class="modal-price" id="modal-product-price">0.00 MAD</strong>
+              </div>
+
+              <div class="qty-stepper" aria-label="Quantity">
+                <button type="button" class="qty-btn" id="modal-qty-minus" aria-label="Decrease quantity">
+                  -
+                </button>
+                <span class="qty-value" id="modal-qty-value">1</span>
+                <button type="button" class="qty-btn" id="modal-qty-plus" aria-label="Increase quantity">
+                  +
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-primary btn-glow btn-full"
+              id="modal-add-cart-btn"
+              data-i18n="addToCart"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         7. SLIDE-OVER VAULT BAG & PRIVATE CHECKOUT
+         =================================================================== -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <aside
+      class="cart-sidebar"
+      id="cartSidebar"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-title"
+    >
+      <div class="cart-header">
+        <div>
+          <h2 id="drawer-title">YOUR VAULT BAG</h2>
+          <p class="drawer-subtitle" id="drawer-subtitle">Saved automatically</p>
+        </div>
+        <button type="button" id="closeCart" class="close-btn" aria-label="Close vault bag">&times;</button>
+      </div>
+
+      <!-- Cart Items View -->
+      <div class="drawer-view" id="cartItemsView">
+        <div id="cartItems" class="cart-items">
+          <p class="empty-cart">Your vault bag is empty.</p>
+        </div>
+
+        <div class="cart-footer" id="cartFooter">
+          <div class="summary-row summary-total">
+            <span data-i18n="totalLabel">Total</span>
+            <strong id="cartTotal" class="mono-num">0.00 MAD</strong>
+          </div>
+          <button type="button" id="checkoutBtn" class="checkout-btn" data-i18n="checkoutBtn">
+            PROCEED TO RESERVATION
+          </button>
+        </div>
+      </div>
+
+      <!-- Checkout Form View -->
+      <div class="drawer-view" id="checkoutView" hidden>
+        <button type="button" class="back-link-btn" id="backToCartBtn" data-i18n="backToCart">
+          &larr; Back to Vault Bag
+        </button>
+        <form id="checkoutForm" class="checkout-form" novalidate>
+          <div class="form-group">
+            <label for="customerName" data-i18n="labelFullName">Full Name *</label>
+            <input
+              type="text"
+              id="customerName"
+              placeholder="e.g. Karim El Idrissi"
+              data-i18n-placeholder="phFullName"
+              required
+            />
+            <span class="field-error" id="errorName"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="customerPhone" data-i18n="labelPhone">Phone Number *</label>
+            <input type="tel" id="customerPhone" placeholder="e.g. 0612345678" required />
+            <span class="field-error" id="errorPhone"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="customerCity" data-i18n="labelCity">City *</label>
+            <select id="customerCity" required>
+              <option value="" data-i18n="selectCity">Select city...</option>
+              <option value="Casablanca">Casablanca</option>
+              <option value="Rabat">Rabat</option>
+              <option value="Marrakech">Marrakech</option>
+              <option value="Tangier">Tangier</option>
+              <option value="Agadir">Agadir</option>
+              <option value="Fes">Fes</option>
+              <option value="Other" data-i18n="otherCity">Other City in Morocco</option>
+            </select>
+            <span class="field-error" id="errorCity"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="customerAddress" data-i18n="labelAddress">Delivery Address *</label>
+            <textarea
+              id="customerAddress"
+              rows="2"
+              placeholder="Residence, avenue & suite"
+              data-i18n-placeholder="phAddress"
+              required
+            ></textarea>
+            <span class="field-error" id="errorAddress"></span>
+          </div>
+
+          <div class="form-group">
+            <span class="field-label" data-i18n="labelPaymentMethod">Settlement Method *</span>
+            <div class="payment-method-grid" role="radiogroup" aria-label="Payment method">
+              <button
+                type="button"
+                class="payment-option-btn is-selected"
+                data-payment="cod"
+                aria-checked="true"
+                role="radio"
+              >
+                <span class="payment-option-title" data-i18n="payCodTitle">Cash on Delivery</span>
+                <span class="payment-option-sub" data-i18n="payCodSub">Armored courier arrival</span>
+              </button>
+              <button
+                type="button"
+                class="payment-option-btn"
+                data-payment="bank"
+                aria-checked="false"
+                role="radio"
+              >
+                <span class="payment-option-title" data-i18n="payBankTitle">Bank Wire / RIB</span>
+                <span class="payment-option-sub" data-i18n="payBankSub">Private bank transfer</span>
+              </button>
+            </div>
+            <input type="hidden" id="paymentMethodInput" value="cod" />
+          </div>
+
+          <div class="bank-payment-fields" id="bankPaymentFields" hidden>
+            <div class="bank-rib-banner">
+              <span class="bank-rib-label" data-i18n="storeRibLabel">
+                Maison RIB (Moroccan Private Wire)
+              </span>
+              <strong class="mono-num bank-rib-number">007 780 0000987654321098 12</strong>
+              <span class="bank-rib-holder" data-i18n="storeRibHolder">
+                Account: AURELIA VAULT MAISON · Attijariwafa Private
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label for="bankName" data-i18n="labelYourBank">Your Bank *</label>
+              <select id="bankName">
+                <option value="" data-i18n="selectBank">Select your bank...</option>
+                <option value="Attijariwafa Bank">Attijariwafa Bank</option>
+                <option value="CIH Bank">CIH Bank</option>
+                <option value="Bank of Africa (BMCE)">Bank of Africa (BMCE)</option>
+                <option value="Banque Populaire">Banque Populaire</option>
+                <option value="Société Générale Maroc">Société Générale Maroc</option>
+              </select>
+              <span class="field-error" id="errorBankName"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="bankHolderName" data-i18n="labelBankHolder">Account Holder Name *</label>
+              <input
+                type="text"
+                id="bankHolderName"
+                placeholder="Name on the bank account"
+                data-i18n-placeholder="phBankHolder"
+              />
+              <span class="field-error" id="errorBankHolder"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="bankReference" data-i18n="labelBankRef">
+                Wire Reference / Last 6 RIB Digits *
+              </label>
+              <input
+                type="text"
+                id="bankReference"
+                placeholder="e.g. WIRE-894210 or 890123"
+                data-i18n-placeholder="phBankRef"
+              />
+              <span class="field-error" id="errorBankRef"></span>
+            </div>
+          </div>
+
+          <div class="checkout-summary-box">
+            <div class="summary-row summary-total">
+              <span id="checkoutTotalLabel">Cash on Delivery Total</span>
+              <strong id="checkoutTotalAmount" class="mono-num">0.00 MAD</strong>
+            </div>
+            <p class="cod-disclosure" id="checkoutDisclosure">
+              No online payment is processed automatically. This saves your Cash on Delivery reservation locally.
+            </p>
+          </div>
+
+          <button type="submit" class="checkout-btn" data-i18n="confirmOrderBtn">
+            CONFIRM RESERVATION
+          </button>
+        </form>
+      </div>
+
+      <!-- Confirmation View -->
+      <div class="drawer-view" id="orderConfirmView" hidden>
+        <div class="confirmation-card">
+          <div class="confirmation-badge" data-i18n="orderPreparedBadge">
+            Private Reservation Prepared
+          </div>
+          <h3 class="confirmation-title" id="confirmRef">Reference #AV-0000</h3>
+          <p class="confirmation-copy" id="confirmCopy">
+            Your reservation was saved locally. No online payment gateway was charged.
+          </p>
+          <div class="confirmation-details" id="confirmDetails"></div>
+          <button
+            type="button"
+            class="checkout-btn"
+            id="continueShoppingBtn"
+            data-i18n="continueBrowsingBtn"
+          >
+            CONTINUE BROWSING
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================================================================
+         8. PRIVATE CLIENT LOGIN & REGISTER MODAL
+         =================================================================== -->
+    <div
+      class="modal-backdrop"
+      id="auth-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="auth-modal-title"
+      hidden
+    >
+      <div class="modal-dialog modal-dialog--compact">
+        <button
+          type="button"
+          class="modal-close-btn"
+          id="close-auth-modal"
+          aria-label="Close authentication dialog"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+
+        <div class="modal-header-compact">
+          <p class="modal-meta" data-i18n="authKicker">AURELIA VAULT CONCIERGE</p>
+          <h2 class="modal-title" id="auth-modal-title">Sign In</h2>
+        </div>
+
+        <div class="modal-tabs" role="tablist" aria-label="Account mode">
+          <button
+            type="button"
+            class="modal-tab-btn is-active"
+            id="authTabLogin"
+            data-auth-tab="login"
+            role="tab"
+            aria-selected="true"
+            data-i18n="navLogin"
+          >
+            Login
+          </button>
+          <button
+            type="button"
+            class="modal-tab-btn"
+            id="authTabRegister"
+            data-auth-tab="register"
+            role="tab"
+            aria-selected="false"
+            data-i18n="navRegister"
+          >
+            Register
+          </button>
+        </div>
+
+        <form id="authForm" class="checkout-form" novalidate>
+          <div class="form-group" id="authNameGroup" hidden>
+            <label for="authFullName" data-i18n="labelFullName">Full Name *</label>
+            <input
+              type="text"
+              id="authFullName"
+              placeholder="e.g. Salma Benali"
+              data-i18n-placeholder="phAuthName"
+            />
+            <span class="field-error" id="errorAuthName"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="authEmail" data-i18n="labelEmail">Email Address *</label>
+            <input type="email" id="authEmail" placeholder="client@aureliavault.ma" required />
+            <span class="field-error" id="errorAuthEmail"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="authPassword" data-i18n="labelPassword">Password *</label>
+            <input
+              type="password"
+              id="authPassword"
+              placeholder="Minimum 6 characters"
+              data-i18n-placeholder="phPassword"
+              required
+            />
+            <span class="field-error" id="errorAuthPassword"></span>
+          </div>
+
+          <p class="form-banner-error" id="authFormError" hidden></p>
+
+          <button type="submit" class="btn btn-primary btn-glow btn-full" id="authSubmitBtn">
+            Sign In
+          </button>
+
+          <p class="auth-local-note" data-i18n="authLocalNote">
+            Client profiles and sessions are saved locally in your browser via localStorage.
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         9. MAISON ADMIN DASHBOARD MODAL (Pieces, Orders, Clients)
+         =================================================================== -->
+    <div
+      class="modal-backdrop"
+      id="admin-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="admin-modal-title"
+      hidden
+    >
+      <div class="modal-dialog modal-dialog--wide">
+        <button
+          type="button"
+          class="modal-close-btn"
+          id="close-admin-modal"
+          aria-label="Close admin panel"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+
+        <div class="admin-header-bar">
+          <div>
+            <p class="modal-meta" data-i18n="adminKicker">MAISON MANAGEMENT · LOCALSTORAGE</p>
+            <h2 class="modal-title" id="admin-modal-title" data-i18n="adminTitle">
+              Admin Dashboard
+            </h2>
+          </div>
+          <div class="admin-summary-metrics" id="adminSummaryMetrics">
+            <span>
+              <strong class="mono-num" id="adminStatProducts">0</strong>
+              <span data-i18n="statFlavors">Pieces</span>
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>
+              <strong class="mono-num" id="adminStatOrders">0</strong>
+              <span data-i18n="statOrders">Orders</span>
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>
+              <strong class="mono-num" id="adminStatUsers">0</strong>
+              <span data-i18n="statUsers">Clients</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="modal-tabs" role="tablist" aria-label="Admin sections">
+          <button
+            type="button"
+            class="modal-tab-btn is-active"
+            data-admin-tab="products"
+            role="tab"
+            aria-selected="true"
+            data-i18n="navProducts"
+          >
+            Collection
+          </button>
+          <button
+            type="button"
+            class="modal-tab-btn"
+            data-admin-tab="orders"
+            role="tab"
+            aria-selected="false"
+            data-i18n="statOrders"
+          >
+            Orders
+          </button>
+          <button
+            type="button"
+            class="modal-tab-btn"
+            data-admin-tab="users"
+            role="tab"
+            aria-selected="false"
+            data-i18n="adminUsersTab"
+          >
+            Registered Clients
+          </button>
+        </div>
+
+        <!-- Admin Tab 1: Pieces CRUD -->
+        <div class="admin-tab-panel" id="adminPanelProducts">
+          <div class="admin-products-layout">
+            <form id="adminProductForm" class="admin-form-card" novalidate>
+              <div class="admin-form-top">
+                <h3 id="adminProductFormTitle" data-i18n="adminAddProduct">Add New Piece</h3>
+                <button
+                  type="button"
+                  class="text-action-btn"
+                  id="adminCancelEditBtn"
+                  data-i18n="cancelEdit"
+                  hidden
+                >
+                  Cancel edit
+                </button>
+              </div>
+              <input type="hidden" id="adminEditProductId" value="" />
+
+              <div class="form-group">
+                <label for="adminProdName" data-i18n="adminProdNameLabel">Piece Name *</label>
+                <input type="text" id="adminProdName" placeholder="e.g. Sovereign Tourbillon 42mm" required />
+              </div>
+
+              <div class="admin-form-row">
+                <div class="form-group">
+                  <label for="adminProdCategory" data-i18n="adminProdCatLabel">Category *</label>
+                  <select id="adminProdCategory">
+                    <option value="Watches">Watches</option>
+                    <option value="Rings">Rings</option>
+                    <option value="Earrings">Earrings</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="adminProdPrice" data-i18n="adminProdPriceLabel">Price (MAD) *</label>
+                  <input type="number" id="adminProdPrice" min="100" step="100" value="25000" required />
+                </div>
+              </div>
+
+              <div class="admin-form-row">
+                <div class="form-group">
+                  <label for="adminProdImage" data-i18n="adminProdImgLabel">Studio Photo</label>
+                  <select id="adminProdImage">
+                    <option value="assets/images/watch-chronograph-gold.jpg">18k Rose Gold Chronograph</option>
+                    <option value="assets/images/watch-platinum-dress.jpg">950 Platinum Dress Watch</option>
+                    <option value="assets/images/watch-tourbillon-black.jpg">Black Titanium Tourbillon</option>
+                    <option value="assets/images/watch-gmt-emerald.jpg">18k Gold Emerald GMT</option>
+                    <option value="assets/images/watch-tourbillon-gold.jpg">18k Gold Tourbillon Régulateur</option>
+                    <option value="assets/images/watch-ceramic-gmt.jpg">Ceramic Dual-Time GMT</option>
+                    <option value="assets/images/ring-onyx-signet.jpg">18k Gold Onyx Signet Ring</option>
+                    <option value="assets/images/ring-emerald-platinum.jpg">Platinum Emerald-Cut Ring</option>
+                    <option value="assets/images/ring-titanium-rosegold.jpg">Titanium &amp; Rose Gold Band</option>
+                    <option value="assets/images/ring-sapphire-cushion.jpg">White Gold Royal Sapphire Ring</option>
+                    <option value="assets/images/ring-blackband-diamond.jpg">Black Rhodium Eternity Band</option>
+                    <option value="assets/images/ring-ruby-gold.jpg">18k Gold Burmese Ruby Ring</option>
+                    <option value="assets/images/earrings-champagne-studs.jpg">18k Diamond Stud Earrings</option>
+                    <option value="assets/images/earrings-sapphire-hoops.jpg">Platinum Sapphire Hoops</option>
+                    <option value="assets/images/earrings-black-diamond-studs.jpg">Black Diamond &amp; Gold Studs</option>
+                    <option value="assets/images/earrings-gold-baguette-hoops.jpg">18k Baguette Diamond Hoops</option>
+                    <option value="assets/images/earrings-emerald-drops.jpg">Zambian Emerald Drop Earrings</option>
+                    <option value="assets/images/earrings-platinum-cuffs.jpg">950 Platinum Ear Cuffs</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="adminProdGlow" data-i18n="adminProdGlowLabel">Metallic Aura Color</label>
+                  <select id="adminProdGlow">
+                    <option value="212, 175, 55">24k Sovereign Gold (#D4AF37)</option>
+                    <option value="217, 155, 102">18k Rose Gold (#D99B66)</option>
+                    <option value="203, 213, 225">950 Platinum Ice (#CBD5E1)</option>
+                    <option value="229, 231, 235">Diamond White (#E5E7EB)</option>
+                    <option value="230, 194, 122">Champagne Gold (#E6C27A)</option>
+                    <option value="125, 168, 214">Sapphire Steel (#7DA8D6)</option>
+                    <option value="52, 211, 153">Emerald Reserve (#34D399)</option>
+                    <option value="96, 165, 250">Royal Sapphire (#60A5FA)</option>
+                    <option value="225, 29, 72">Imperial Ruby (#E11D48)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="adminProdDesc" data-i18n="adminProdDescLabel">Description *</label>
+                <input
+                  type="text"
+                  id="adminProdDesc"
+                  placeholder="Short craftsmanship note"
+                  data-i18n-placeholder="phProdDesc"
+                  required
+                />
+              </div>
+
+              <p class="form-banner-error" id="adminProductError" hidden></p>
+
+              <button
+                type="submit"
+                class="btn btn-primary btn-full"
+                id="adminSaveProductBtn"
+                data-i18n="saveProductBtn"
+              >
+                Save Piece
+              </button>
+            </form>
+
+            <div class="admin-list-column">
+              <div class="admin-list-header">
+                <h3 data-i18n="adminCatalogItems">Vault Pieces</h3>
+                <button
+                  type="button"
+                  class="text-action-btn"
+                  id="adminResetCatalogBtn"
+                  data-i18n="resetCatalogBtn"
+                >
+                  Reset Default Collection
+                </button>
+              </div>
+              <div class="admin-items-list" id="adminProductsList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 2: Orders Management -->
+        <div class="admin-tab-panel" id="adminPanelOrders" hidden>
+          <div class="admin-list-header">
+            <h3 data-i18n="adminCustomerOrders">Client Reservations</h3>
+            <button
+              type="button"
+              class="text-action-btn"
+              id="adminClearOrdersBtn"
+              data-i18n="clearOrdersBtn"
+            >
+              Clear All Orders
+            </button>
+          </div>
+          <div class="admin-orders-list" id="adminOrdersList"></div>
+        </div>
+
+        <!-- Admin Tab 3: Registered Clients -->
+        <div class="admin-tab-panel" id="adminPanelUsers" hidden>
+          <div class="admin-list-header">
+            <h3 data-i18n="adminRegisteredAccounts">Registered Clients</h3>
+          </div>
+          <div class="admin-users-list" id="adminUsersList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
